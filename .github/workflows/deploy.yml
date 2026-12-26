@@ -164,7 +164,7 @@ jobs:
       # The IDs are environment secrets so that the public log masks them wherever they appear, inside the resource IDs
       # az prints too (D65).
       - name: Sign in to Azure
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -252,7 +252,7 @@ jobs:
       # than that, so the migration's request for an Azure SQL token would be refused (AADSTS700024). Signing in again
       # just before the database steps gives az a fresh one. The tokens it gets last an hour, longer than the job.
       - name: Sign in to Azure again
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -298,7 +298,7 @@ jobs:
       # The deploy needs a token for the app's Kudu (scm) site, a resource az has none for yet, so az presents GitHub's
       # token again, and the database steps can take longer than its five minutes.
       - name: Sign in to Azure before the app deploy
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
